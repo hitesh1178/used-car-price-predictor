@@ -1,152 +1,114 @@
-# 📌 Project Name
+# 🚗 AI Car Price Predictor
 
-A brief description of your project.
+An AI-powered web application that predicts the price of used cars based on key features such as brand, mileage, engine capacity, power, and more. Built with a clean and interactive Streamlit interface, this project demonstrates practical machine learning deployment.
 
 ---
 
 ## 🚀 Features
-- Interactive UI using Streamlit
-- Data processing and visualization
-- Machine learning / AI integration (if applicable)
+
+* 🔹 Interactive and user-friendly UI using Streamlit
+* 🔹 Real-time car price prediction
+* 🔹 Supports multiple input parameters (brand, fuel type, mileage, engine, etc.)
+* 🔹 Machine learning model integration
+* 🔹 Clean and responsive design
 
 ---
 
 ## 🛠️ Tech Stack
-- Python 3.x
-- Streamlit
-- Pandas, NumPy, Scikit-learn (if used)
+
+* **Python**
+* **Streamlit**
+* **Pandas**
+* **Scikit-learn**
 
 ---
 
 ## 📂 Project Structure
+
 ```
-project-root/
-│── app.py                # Main Streamlit app
-│── requirements.txt     # Dependencies
-│── data/                # Dataset files
-│── models/              # Saved models
-│── README.md
+ai-car-price-predictor/
+│── app.py                      # Main Streamlit application
+│── model.pkl                   # Trained ML model
+│── scaler.pkl                  # Data scaler
+│── columns.pkl                 # Feature columns
+│── Car Dataset Processed.csv   # Dataset
+│── requirements.txt            # Dependencies
+│── README.md                   # Project documentation
 ```
 
 ---
 
-## ⚙️ Installation (Step-by-Step)
+## ⚙️ Installation & Setup
 
-### 1. Clone Repository
-```
-git clone https://github.com/your-username/project-name.git
-cd project-name
-```
+### 1️⃣ Clone the Repository
 
-### 2. Install Python
-Make sure Python 3.8+ is installed:
 ```
-python --version
+git clone https://github.com/hitesh1178/ai-car-price-predictor.git
+cd ai-car-price-predictor
 ```
 
-### 3. Create Virtual Environment (Recommended)
-```
-python -m venv venv
-```
+### 2️⃣ Install Dependencies
 
-Activate it:
-- Windows:
-```
-venv\Scripts\activate
-```
-- Mac/Linux:
-```
-source venv/bin/activate
-```
-
-### 4. Upgrade pip
-```
-pip install --upgrade pip
-```
-
-### 5. Install Dependencies
 ```
 pip install -r requirements.txt
 ```
 
-OR manually:
-```
-pip install streamlit pandas numpy scikit-learn
-```
+### 3️⃣ Run the Application
 
----
-
-## ▶️ How to Run the Project
-
-### Run Streamlit App
 ```
-python -m streamlit run app.py
+streamlit run app.py
 ```
 
-After running, open browser:
+### 4️⃣ Open in Browser
+
 ```
 http://localhost:8501
 ```
 
 ---
 
-## 📊 Usage
-1. Upload/input your data
-2. Select options in UI
-3. View results/analysis
+## 📊 How It Works
+
+1. User inputs car details (brand, year, mileage, etc.)
+2. Data is preprocessed and scaled
+3. Machine learning model predicts the price
+4. Result is displayed instantly in the UI
 
 ---
 
-## 📌 Requirements File Example
+## 📌 Requirements
+
 ```
 streamlit
 pandas
-numpy
 scikit-learn
 ```
 
 ---
 
-## ❗ Common Errors & Fixes
+## ⚠️ Notes
 
-### Module Not Found
-```
-pip install -r requirements.txt
-```
-
-### Streamlit Not Recognized
-```
-pip install streamlit
-```
-
-### Port Already in Use
-```
-streamlit run app.py --server.port 8502
-```
+* Ensure all `.pkl` files and dataset are present in the same directory as `app.py`
+* If deployment fails, check dependencies and file paths
 
 ---
 
-## 🔄 Updating Project
-```
-git pull origin main
-pip install -r requirements.txt
-```
+## 🌐 Future Improvements
+
+* Add more advanced ML models
+* Improve UI/UX with animations
+* Add model explainability (feature importance)
+* Deploy with cloud scalability
 
 ---
 
-## 🤝 Contributing
-1. Fork the repo
-2. Create branch
-3. Commit changes
-4. Push & create PR
+## 👨‍💻 Author
+
+**Hitesh Prajapati**
+GitHub: https://github.com/hitesh1178
 
 ---
 
 ## 📄 License
-MIT License
 
----
-
-## 👤 Author
-Your Name
-GitHub: https://github.com/your-username
+This project is licensed under the MIT License.
