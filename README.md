@@ -1,25 +1,31 @@
 # 🚗 AI Car Price Predictor
 
-An AI-powered web application that predicts the price of used cars based on key features such as brand, mileage, engine capacity, power, and more. Built with a clean and interactive Streamlit interface, this project demonstrates practical machine learning deployment.
+An AI-powered web application that predicts used car prices based on key features such as brand, mileage, engine capacity, power, and more. Built using Streamlit and deployed online for real-time interaction.
+
+---
+
+## 🌐 Live Demo
+
+👉 https://car-price-predictor-hitesh.streamlit.app/
 
 ---
 
 ## 🚀 Features
 
-* 🔹 Interactive and user-friendly UI using Streamlit
-* 🔹 Real-time car price prediction
-* 🔹 Supports multiple input parameters (brand, fuel type, mileage, engine, etc.)
-* 🔹 Machine learning model integration
-* 🔹 Clean and responsive design
+* Interactive and clean UI built with Streamlit
+* Real-time car price prediction
+* Supports multiple input parameters (brand, fuel type, mileage, engine, etc.)
+* Machine learning model integration
+* Fast and responsive user experience
 
 ---
 
 ## 🛠️ Tech Stack
 
-* **Python**
-* **Streamlit**
-* **Pandas**
-* **Scikit-learn**
+* Python
+* Streamlit
+* Pandas
+* Scikit-learn
 
 ---
 
@@ -33,33 +39,33 @@ ai-car-price-predictor/
 │── columns.pkl                 # Feature columns
 │── Car Dataset Processed.csv   # Dataset
 │── requirements.txt            # Dependencies
-│── README.md                   # Project documentation
+│── README.md                   # Documentation
 ```
 
 ---
 
-## ⚙️ Installation & Setup
+## ⚙️ Installation & Setup (Local)
 
-### 1️⃣ Clone the Repository
+### 1. Clone the repository
 
 ```
-git clone https://github.com/hitesh1178/ai-car-price-predictor.git
-cd ai-car-price-predictor
+git clone https://github.com/hitesh1178/used-car-price-predictor.git
+cd used-car-price-predictor
 ```
 
-### 2️⃣ Install Dependencies
+### 2. Install dependencies
 
 ```
 pip install -r requirements.txt
 ```
 
-### 3️⃣ Run the Application
+### 3. Run the application
 
 ```
 streamlit run app.py
 ```
 
-### 4️⃣ Open in Browser
+### 4. Open in browser
 
 ```
 http://localhost:8501
@@ -72,33 +78,23 @@ http://localhost:8501
 1. User inputs car details (brand, year, mileage, etc.)
 2. Data is preprocessed and scaled
 3. Machine learning model predicts the price
-4. Result is displayed instantly in the UI
-
----
-
-## 📌 Requirements
-
-```
-streamlit
-pandas
-scikit-learn
-```
+4. Result is displayed instantly
 
 ---
 
 ## ⚠️ Notes
 
 * Ensure all `.pkl` files and dataset are present in the same directory as `app.py`
-* If deployment fails, check dependencies and file paths
+* If running locally, make sure required libraries are installed
 
 ---
 
-## 🌐 Future Improvements
+## 🌱 Future Improvements
 
 * Add more advanced ML models
 * Improve UI/UX with animations
 * Add model explainability (feature importance)
-* Deploy with cloud scalability
+* Enhance dataset for better accuracy
 
 ---
 
