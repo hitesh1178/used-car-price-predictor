@@ -2,16 +2,29 @@ import streamlit as st
 import pandas as pd
 import pickle
 
-# Load model files
-model = pickle.load(open("model.pkl", "rb"))
-scaler = pickle.load(open("scaler.pkl", "rb"))
-columns = pickle.load(open("columns.pkl", "rb"))
-
-df = pd.read_csv("Car Dataset Processed.csv")
-if "Unnamed: 0" in df.columns:
-    df.drop("Unnamed: 0", axis=1, inplace=True)
-
 st.set_page_config(page_title="Car Price Predictor", page_icon="🚗", layout="centered")
+
+@st.cache_resource
+def load_artifacts():
+    artifacts = []
+    for filename in ("model.pkl", "scaler.pkl", "columns.pkl"):
+        with open(filename, "rb") as file:
+            artifacts.append(pickle.load(file))
+    return tuple(artifacts)
+
+@st.cache_data
+def load_dataset():
+    data = pd.read_csv("Car Dataset Processed.csv")
+    data = data.drop(columns=["Unnamed: 0"], errors="ignore")
+    data["brand"] = data["car_name"].astype(str).str.split().str[0]
+    return data
+
+try:
+    model, scaler, columns = load_artifacts()
+    df = load_dataset()
+except Exception:
+    st.error("Unable to load the model or dataset. Check the project files.")
+    st.stop()
 
 # Custom CSS
 st.markdown("""
@@ -114,13 +127,13 @@ html, body, [class*="css"] {
 st.markdown("""
 <div class="hero">
   <div class="hero-title">AI Car Price Predictor</div>
+  <p>VEHICLE VALUATION / MACHINE LEARNING</p>
 </div>
 """, unsafe_allow_html=True)
 
 st.markdown('<div class="card">', unsafe_allow_html=True)
 
 # Form
-df["brand"] = df["car_name"].apply(lambda x: str(x).split()[0])
 brand = st.selectbox("Select Brand", sorted(df["brand"].unique()))
 
 models = sorted(df[df["brand"] == brand]["car_name"].unique().tolist())
@@ -145,7 +158,11 @@ with col2:
 
 fuel = st.radio("Fuel Type", ["Petrol", "Diesel"], horizontal=True)
 
-if st.button("Predict Price"):
+st.caption("Estimates depend on training data and are not guaranteed market valuations.")
+if st.button("Predict Price", use_container_width=True):
+    if "car_name_" + car_name not in columns:
+        st.error("This car model is not supported by the trained model. Select a known model.")
+        st.stop()
     input_data = pd.DataFrame([[0]*len(columns)], columns=columns)
 
     input_data["seats"] = seats
@@ -176,4 +193,4 @@ if st.button("Predict Price"):
 st.markdown("</div>", unsafe_allow_html=True)
 
 st.markdown("---")
-st.markdown("Developed by HITESH 🚀")
+st.markdown("Developed by [Hitesh Prajapati](https://github.com/hitesh1178)")
