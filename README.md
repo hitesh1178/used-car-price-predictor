@@ -1,4 +1,20 @@
-# 🚗 AI Car Price Predictor
+# Used Car Price Predictor
+
+**Applied machine learning · Interactive Streamlit application**
+
+[Explore the live demo](https://car-price-predictor-hitesh.streamlit.app/) · [View developer profile](https://github.com/hitesh1178)
+
+> Estimate used-car prices from vehicle attributes using a trained regression model. Predictions are estimates, not guaranteed market valuations.
+
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)
+
+## Project at a glance
+
+| Input | Output |
+| --- | --- |
+| Vehicle specifications and attributes | Estimated used-car price |
+
+**Workflow:** Vehicle details → preprocessing and scaling → trained model → prediction.
 
 An AI-powered web application that predicts used car prices based on key features such as brand, mileage, engine capacity, power, and more. Built using Streamlit and deployed online for real-time interaction.
 
@@ -108,3 +124,7 @@ GitHub: https://github.com/hitesh1178
 ## 📄 License
 
 This project is licensed under the MIT License.
+
+## Reproducibility and limitations
+
+Model performance depends on the training data and evaluation procedure. Review the dataset and preprocessing before using predictions outside this project. No production accuracy or reliability guarantees are claimed.
